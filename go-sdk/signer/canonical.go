@@ -7,3 +7,8 @@ import "fmt"
 func Canonical(imageID, keyID string) string {
 	return fmt.Sprintf("GET\n/i/%s/%s", imageID, keyID)
 }
+
+// CanonicalVariant builds the signing string for a named image variant URL.
+func CanonicalVariant(imageID, variant, keyID string) string {
+	return fmt.Sprintf("GET\n/i/%s/v/%s/%s", imageID, variant, keyID)
+}

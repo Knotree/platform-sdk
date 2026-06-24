@@ -32,3 +32,18 @@ func TestVerifyRejectsTamperedSignature(t *testing.T) {
 func TestCanonicalFormat(t *testing.T) {
 	require.Equal(t, "GET\n/i/img_abc/ks_live_XXXXXXXX", Canonical("img_abc", "ks_live_XXXXXXXX"))
 }
+
+func TestSignVerifyVariantRoundTrip(t *testing.T) {
+	secret := "ks_live_ABC12345abcdefghijklmnopqrstuv"
+	imageID := "img_test123"
+	variant := "optimized"
+	keyID := "ks_live_ABC12345"
+
+	sig := SignVariant(secret, imageID, variant, keyID)
+	require.True(t, VerifyVariant(secret, imageID, variant, keyID, sig))
+	require.False(t, Verify(secret, imageID, keyID, sig))
+}
+
+func TestCanonicalVariantFormat(t *testing.T) {
+	require.Equal(t, "GET\n/i/img_abc/v/optimized/ks_live_XXXXXXXX", CanonicalVariant("img_abc", "optimized", "ks_live_XXXXXXXX"))
+}

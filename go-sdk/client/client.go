@@ -45,6 +45,26 @@ func (c *Client) SignImageURL(imageID string) (string, error) {
 	return fmt.Sprintf("%s/i/%s/%s/%s", base, imageID, c.keyID, sig), nil
 }
 
+// SignImageVariantURL returns a permanent public URL for a named variant.
+func (c *Client) SignImageVariantURL(imageID, variant string) (string, error) {
+	if err := c.validateConfig(); err != nil {
+		return "", err
+	}
+	if imageID == "" {
+		return "", errors.New("imageID is required")
+	}
+	if variant == "" {
+		return "", errors.New("variant is required")
+	}
+	if strings.Contains(imageID, "/") || strings.Contains(variant, "/") {
+		return "", errors.New("imageID and variant must not contain '/'")
+	}
+
+	sig := signer.SignVariant(c.secret, imageID, variant, c.keyID)
+	base := strings.TrimRight(c.publicBaseURL, "/")
+	return fmt.Sprintf("%s/i/%s/v/%s/%s/%s", base, imageID, variant, c.keyID, sig), nil
+}
+
 func (c *Client) validateConfig() error {
 	if c.keyID == "" {
 		return errors.New("keyID is required")
