@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { createClient, KnotreeClient } from "./client.js";
+import {
+  createClient,
+  DEFAULT_PUBLIC_BASE_URL,
+  KnotreeClient,
+} from "./client.js";
 import { sign } from "./signer/sign.js";
 
 const testSecret = "ks_live_ABC12345abcdefghijklmnopqrstuv";
 const testKeyID = "ks_live_ABC12345";
-const testBase = "https://images.example.com";
+const testBase = "https://apis.knotree.com";
 
 function newTestClient(): KnotreeClient {
   return createClient(testKeyID, testSecret, { publicBaseURL: testBase });
@@ -43,6 +47,13 @@ describe("KnotreeClient", () => {
     expect(() =>
       createClient(testKeyID, "", { publicBaseURL: testBase }),
     ).toThrow("secret is required");
+  });
+
+  it("uses default publicBaseURL when omitted", () => {
+    const client = createClient(testKeyID, testSecret);
+    const url = client.signImageURL("img_abc123");
+
+    expect(url.startsWith(`${DEFAULT_PUBLIC_BASE_URL}/i/`)).toBe(true);
   });
 
   it("rejects empty publicBaseURL", () => {

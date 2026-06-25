@@ -1,8 +1,11 @@
 import { sign } from "./signer/sign.js";
 
+/** Production CDN/public host for signed image URLs. */
+export const DEFAULT_PUBLIC_BASE_URL = "https://apis.knotree.com";
+
 export interface ClientOptions {
-  /** CDN/public host, e.g. https://images.example.com */
-  publicBaseURL: string;
+  /** CDN/public host. Defaults to {@link DEFAULT_PUBLIC_BASE_URL}. */
+  publicBaseURL?: string;
 }
 
 /**
@@ -13,10 +16,10 @@ export class KnotreeClient {
   private readonly secret: string;
   private readonly publicBaseURL: string;
 
-  constructor(keyID: string, secret: string, options: ClientOptions) {
+  constructor(keyID: string, secret: string, options: ClientOptions = {}) {
     this.keyID = keyID;
     this.secret = secret;
-    this.publicBaseURL = options.publicBaseURL;
+    this.publicBaseURL = options.publicBaseURL ?? DEFAULT_PUBLIC_BASE_URL;
     validateConfig(this.keyID, this.secret, this.publicBaseURL);
   }
 
@@ -45,7 +48,7 @@ export class KnotreeClient {
 export function createClient(
   keyID: string,
   secret: string,
-  options: ClientOptions,
+  options: ClientOptions = {},
 ): KnotreeClient {
   return new KnotreeClient(keyID, secret, options);
 }

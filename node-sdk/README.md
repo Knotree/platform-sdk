@@ -29,15 +29,15 @@ import { createClient } from "@knotree/platform-sdk";
 const client = createClient(
   "ks_live_ABC12345", // lookup prefix (key id)
   "ks_live_ABC12345abcdefghijklmnopqrstuv", // full plaintext secret
-  { publicBaseURL: "https://images.example.com" },
 );
 
 const url = client.signImageURL("img_abc123");
-// https://images.example.com/i/img_abc123/ks_live_ABC12345/<signature>
+// https://apis.knotree.com/i/img_abc123/ks_live_ABC12345/<signature>
 ```
 
-`publicBaseURL` must match your deployment's `IMAGE_PUBLIC_BASE_URL` (CDN host
-that reverse-proxies to the API).
+The default public base URL is `https://apis.knotree.com`. Pass
+`{ publicBaseURL: "..." }` when your deployment uses a different
+`IMAGE_PUBLIC_BASE_URL`.
 
 ### Low-level signer
 

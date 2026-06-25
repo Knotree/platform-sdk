@@ -18,7 +18,7 @@ type Client struct {
 // New builds a signing client. keyID is the lookup prefix (ks_live_XXXXXXXX).
 // secret is the full plaintext ks_live_... string returned at key creation.
 func New(keyID, secret string, opts ...Option) (*Client, error) {
-	c := &Client{keyID: keyID, secret: secret}
+	c := &Client{keyID: keyID, secret: secret, publicBaseURL: DefaultPublicBaseURL}
 	for _, opt := range opts {
 		opt(c)
 	}

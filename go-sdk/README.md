@@ -33,9 +33,8 @@ import (
 
 func main() {
     c, err := client.New(
-        "ks_live_ABC12345",                              // lookup prefix (key id)
-        "ks_live_ABC12345abcdefghijklmnopqrstuv",        // full plaintext secret
-        client.WithPublicBaseURL("https://images.example.com"),
+        "ks_live_ABC12345",                       // lookup prefix (key id)
+        "ks_live_ABC12345abcdefghijklmnopqrstuv", // full plaintext secret
     )
     if err != nil {
         log.Fatal(err)
@@ -46,12 +45,12 @@ func main() {
         log.Fatal(err)
     }
     fmt.Println(url)
-    // https://images.example.com/i/img_abc123/ks_live_ABC12345/<signature>
+    // https://apis.knotree.com/i/img_abc123/ks_live_ABC12345/<signature>
 }
 ```
 
-`WithPublicBaseURL` must match your deployment's `IMAGE_PUBLIC_BASE_URL` (CDN
-host that reverse-proxies to the API).
+The default public base URL is `https://apis.knotree.com`. Override with
+`WithPublicBaseURL` when your deployment uses a different `IMAGE_PUBLIC_BASE_URL`.
 
 ## Packages
 

@@ -11,7 +11,7 @@ import (
 const (
 	testSecret = "ks_live_ABC12345abcdefghijklmnopqrstuv"
 	testKeyID  = "ks_live_ABC12345"
-	testBase   = "https://images.example.com"
+	testBase   = "https://apis.knotree.com"
 )
 
 func newTestClient(t *testing.T) *Client {
@@ -58,10 +58,13 @@ func TestNewRejectsEmptySecret(t *testing.T) {
 	require.Contains(t, err.Error(), "secret")
 }
 
-func TestNewRejectsEmptyPublicBaseURL(t *testing.T) {
-	_, err := New(testKeyID, testSecret)
-	require.Error(t, err)
-	require.Contains(t, err.Error(), "publicBaseURL")
+func TestNewUsesDefaultPublicBaseURL(t *testing.T) {
+	c, err := New(testKeyID, testSecret)
+	require.NoError(t, err)
+
+	url, err := c.SignImageURL("img_abc123")
+	require.NoError(t, err)
+	require.True(t, strings.HasPrefix(url, DefaultPublicBaseURL+"/i/"))
 }
 
 func TestSignImageURLTrimsTrailingSlashOnBaseURL(t *testing.T) {
